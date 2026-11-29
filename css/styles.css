@@ -593,6 +593,11 @@ html[data-show-clock="on"] .page-grid__middle-gap {
   transition-duration: 0.1s;
 }
 
+/* Only the icon itself is interactive — not the surrounding grid cell */
+.tile { pointer-events: none; }
+.tile__icon-wrap,
+.tile__remove { pointer-events: auto; cursor: pointer; }
+
 /* Icon wrapper — idle float + hover tilt */
 .tile__icon-wrap {
   width:  var(--icon-size, clamp(68px, 11vmin, 140px));
@@ -1060,59 +1065,25 @@ body:hover .settings-toggle,
   margin-bottom: 10px;
 }
 
-<<<<<<< HEAD
-=======
-/* Celestial theme selector */
-.theme-group {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
-}
-
-.theme-btn {
-  padding: 8px 10px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.75rem;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.theme-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.theme-btn.active {
-  background: rgba(139, 92, 246, 0.30);
-  border-color: rgba(139, 92, 246, 0.60);
-  color: white;
-}
->>>>>>> c2cdd00912d19c86ed37f254aa2b213a864720f4
 
 /* Button group */
 .btn-group {
   display: flex;
-  gap: 6px;
+  width: 100%;
+  gap: 8px;
 }
 
 .size-btn,
 .speed-btn,
 .bgspeed-btn {
-  flex: 1;
-  padding: 7px 8px;
-  border-radius: 9px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 11px 8px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.10);
   color: rgba(255, 255, 255, 0.60);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-family: inherit;
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
