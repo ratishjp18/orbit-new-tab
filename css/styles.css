@@ -886,6 +886,11 @@ html[data-show-clock="on"] .page-grid__middle-gap {
   transition-duration: 0.1s;
 }
 
+/* Only the icon itself is interactive — not the surrounding grid cell */
+.tile { pointer-events: none; }
+.tile__icon-wrap,
+.tile__remove { pointer-events: auto; cursor: pointer; }
+
 /* Icon wrapper — idle float + hover tilt */
 .tile__icon-wrap {
   width:  var(--icon-size, clamp(68px, 11vmin, 140px));
@@ -943,6 +948,13 @@ html[data-idle-float="off"] .tile__icon-wrap {
   pointer-events: none;
   transition: opacity 0.20s ease, transform 0.20s ease;
   z-index: 20;
+}
+
+html[data-show-labels='on'] .tile__tooltip {
+  top: calc(50% + var(--icon-size, 68px) / 2 + 6px);
+  bottom: auto;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .tile:hover .tile__tooltip {
@@ -1349,19 +1361,21 @@ body:hover .settings-toggle,
 /* Button group */
 .btn-group {
   display: flex;
-  gap: 6px;
+  width: 100%;
+  gap: 8px;
 }
 
 .size-btn,
 .speed-btn,
 .bgspeed-btn {
-  flex: 1;
-  padding: 7px 8px;
-  border-radius: 9px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 11px 8px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.10);
   color: rgba(255, 255, 255, 0.60);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-family: inherit;
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
